@@ -1,0 +1,1262 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', var(--font-sans, sans-serif); background: #09090B; }
+
+/* ── Layout ── */
+.container { padding: 1.5rem 1rem; max-width: 680px; }
+.hidden { display: none; }
+
+/* ── Header ── */
+.header { margin-bottom: 2rem; }
+.header h1 { font-size: 20px; font-weight: 600; color: #FAFAFA; margin-bottom: 4px; letter-spacing: -0.02em; }
+.header p { font-size: 13px; color: #52525B; }
+
+/* ── Phase tabs ── */
+.phase-tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #1C1C1F;
+  background: #111113;
+  font-size: 12px;
+  cursor: pointer;
+  color: #71717A;
+  transition: all 0.15s;
+  font-family: inherit;
+  font-weight: 500;
+}
+.tab:hover { border-color: #27272A; color: #A1A1AA; }
+.tab.active { background: #FAFAFA; color: #09090B; border-color: #FAFAFA; font-weight: 600; }
+
+/* ── Area tabs ── */
+.area-tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.area-tab {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #1C1C1F;
+  background: #111113;
+  font-size: 12px;
+  cursor: pointer;
+  color: #52525B;
+  transition: all 0.15s;
+  font-family: inherit;
+  font-weight: 500;
+}
+.area-tab:hover { border-color: #27272A; color: #71717A; }
+.area-tab[data-area="porno"].active  { background: rgba(167,139,250,0.12); color: #A78BFA; border-color: rgba(167,139,250,0.35); }
+.area-tab[data-area="tabaco"].active { background: rgba(248,113,113,0.12); color: #F87171; border-color: rgba(248,113,113,0.35); }
+.area-tab[data-area="ejercicio"].active { background: rgba(74,222,128,0.12); color: #4ADE80; border-color: rgba(74,222,128,0.35); }
+.area-tab[data-area="comida"].active { background: rgba(45,212,191,0.12); color: #2DD4BF; border-color: rgba(45,212,191,0.35); }
+
+/* ── Phase badge ── */
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #111113;
+  border: 1px solid #1C1C1F;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #71717A;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* ── Content card ── */
+.content-card {
+  background: #111113;
+  border: 1px solid #1C1C1F;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.content-card:hover { border-color: #27272A; }
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #3F3F46;
+  margin-bottom: 8px;
+}
+.card-title { font-size: 15px; font-weight: 600; color: #E4E4E7; margin-bottom: 6px; line-height: 1.4; }
+.card-body { font-size: 13px; color: #71717A; line-height: 1.7; }
+
+/* ── Badges ── */
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+.badge-purple  { background: rgba(167,139,250,0.12); color: #A78BFA; border: 1px solid rgba(167,139,250,0.25); }
+.badge-coral   { background: rgba(248,113,113,0.12); color: #F87171; border: 1px solid rgba(248,113,113,0.25); }
+.badge-green   { background: rgba(74,222,128,0.12);  color: #4ADE80; border: 1px solid rgba(74,222,128,0.25); }
+.badge-teal    { background: rgba(45,212,191,0.12);  color: #2DD4BF; border: 1px solid rgba(45,212,191,0.25); }
+.badge-gray    { background: #18181B; color: #71717A; border: 1px solid #27272A; }
+
+/* ── Items list ── */
+.items-list { list-style: none; }
+.items-list li {
+  font-size: 13px;
+  color: #71717A;
+  padding: 7px 0;
+  border-bottom: 1px solid #1C1C1F;
+  line-height: 1.6;
+}
+.items-list li:last-child { border-bottom: none; }
+.items-list li::before { content: "–"; margin-right: 8px; color: #3F3F46; }
+.items-list strong { color: #A1A1AA; font-weight: 600; }
+
+/* ── Two-col metric ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.metric-card { background: #18181B; border-radius: 8px; padding: 12px; border: 1px solid #1C1C1F; }
+.metric-label { font-size: 11px; color: #52525B; margin-bottom: 4px; }
+.metric-val { font-size: 20px; font-weight: 600; color: #E4E4E7; }
+
+/* ── Timeline (fases) ── */
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 1px; background: #1C1C1F; }
+.tl-item { position: relative; margin-bottom: 14px; }
+.tl-dot { position: absolute; left: -17px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #27272A; }
+.tl-dot.purple { background: #7C3AED; box-shadow: 0 0 6px #7C3AED88; }
+.tl-dot.coral  { background: #DC2626; box-shadow: 0 0 6px #DC262688; }
+.tl-dot.green  { background: #16A34A; box-shadow: 0 0 6px #16A34A88; }
+.tl-dot.teal   { background: #0D9488; box-shadow: 0 0 6px #0D948888; }
+.tl-text { font-size: 13px; color: #71717A; line-height: 1.6; }
+.tl-text strong { color: #A1A1AA; }
+.tl-day { font-size: 11px; font-weight: 600; color: #3F3F46; margin-bottom: 2px; letter-spacing: 0.01em; }
+
+/* ── Tracker ── */
+.tracker-header { margin-bottom: 1.25rem; }
+.tracker-header h2 { font-size: 15px; font-weight: 600; color: #FAFAFA; }
+.tracker-header p { font-size: 12px; color: #52525B; margin-top: 3px; }
+
+.tk-card {
+  background: #111113;
+  border: 1px solid #1C1C1F;
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.tk-card:hover { border-color: #27272A; }
+.tk-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tk-accent { width: 3px; height: 28px; border-radius: 2px; flex-shrink: 0; }
+.tk-name { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.tk-stats {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  gap: 0;
+  margin-bottom: 10px;
+  background: #18181B;
+  border-radius: 8px;
+  border: 1px solid #1C1C1F;
+  overflow: hidden;
+}
+.tk-stat { padding: 8px 10px; text-align: center; }
+.tk-stat-sep { background: #1C1C1F; }
+.tk-stat-val { font-size: 18px; font-weight: 700; color: #E4E4E7; line-height: 1; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+.tk-stat-lbl { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #3F3F46; }
+
+.tk-bar {
+  height: 3px;
+  background: #1C1C1F;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.tk-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+.tk-grid {
+  display: grid;
+  grid-template-columns: 22px repeat(7, 1fr);
+  gap: 3px;
+}
+.tk-week-label {
+  font-size: 8px;
+  font-weight: 700;
+  color: #3F3F46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+.tk-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #18181B;
+  border: 1px solid #1C1C1F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: #3F3F46;
+  cursor: pointer;
+  transition: all 0.12s;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tk-cell:not(.tk-cell-future):not(.tk-cell-empty):hover { border-color: #52525B; color: #71717A; }
+.tk-cell-empty { background: transparent; border-color: transparent; cursor: default; }
+.tk-cell-future { opacity: 0.25; cursor: default; }
+.tk-cell-today {
+  border-width: 2px !important;
+  color: #FAFAFA !important;
+}
+.tk-cell.done-purple { background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.35); color: #A78BFA; }
+.tk-cell.done-coral  { background: rgba(248,113,113,0.18); border-color: rgba(248,113,113,0.35); color: #F87171; }
+.tk-cell.done-green  { background: rgba(74,222,128,0.18);  border-color: rgba(74,222,128,0.35);  color: #4ADE80; }
+.tk-cell.done-teal   { background: rgba(45,212,191,0.18);  border-color: rgba(45,212,191,0.35);  color: #2DD4BF; }
+
+/* ── Send button ── */
+.send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid #27272A;
+  border-radius: 8px;
+  background: #18181B;
+  font-size: 13px;
+  color: #A1A1AA;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 12px;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.send-btn:hover { background: #27272A; color: #FAFAFA; }
+
+/* ════════════════════════════════════
+   RUTINA DIARIA — dark premium
+   ════════════════════════════════════ */
+#rutina { padding: 2px 0; }
+
+.rd-title { font-size: 15px; font-weight: 600; color: #FAFAFA; letter-spacing: -0.01em; }
+.rd-subtitle { font-size: 12px; color: #52525B; margin-top: 2px; }
+.rd-header { margin-bottom: 1.5rem; }
+
+.rd-block {
+  margin-bottom: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1C1C1F;
+  background: #111113;
+  transition: border-color 0.2s;
+}
+.rd-block:hover { border-color: #27272A; }
+.rd-block-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+.rd-accent { width: 3px; height: 36px; border-radius: 2px; flex-shrink: 0; }
+.rd-block-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.rd-block-desc { font-size: 11px; color: #52525B; margin-top: 1px; }
+.rd-danger-pill {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(239,68,68,0.12);
+  color: #F87171;
+  border: 1px solid rgba(239,68,68,0.22);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.rd-items { padding: 0 16px 14px; }
+.rd-item {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #18181B;
+}
+.rd-item:last-child { border-bottom: none; }
+.rd-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+.rd-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.rd-dot-line { width: 1px; flex: 1; min-height: 12px; margin-top: 3px; opacity: 0.18; }
+.rd-item:last-child .rd-dot-line { display: none; }
+.rd-time { font-size: 11px; font-weight: 600; color: #3F3F46; min-width: 86px; padding-top: 3px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.rd-content { flex: 1; }
+.rd-label { font-size: 13px; font-weight: 600; color: #E4E4E7; line-height: 1.4; }
+.rd-desc { font-size: 12px; color: #52525B; line-height: 1.55; margin-top: 2px; }
+.rd-sleep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 14px; }
+.rd-sleep-item { background: #18181B; border-radius: 8px; padding: 10px 12px; border: 1px solid #1C1C1F; }
+.rd-sleep-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #52525B; margin-bottom: 4px; }
+.rd-sleep-text { font-size: 12px; color: #71717A; line-height: 1.5; }
+.rd-warning {
+  margin: 0 16px 14px;
+  padding: 10px 12px;
+  background: rgba(239,68,68,0.06);
+  border: 1px solid rgba(239,68,68,0.15);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #71717A;
+  line-height: 1.55;
+}
+.rd-warning strong { color: #F87171; }
+
+/* ── Vista Hoy ── */
+.hoy-day {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #52525B; margin-bottom: 4px;
+}
+.hoy-phase-pill {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 1.25rem;
+}
+.hoy-progress-bar { height: 3px; background: #1C1C1F; border-radius: 999px; margin-bottom: 1.5rem; overflow: hidden; }
+.hoy-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg,#7C3AED,#2563EB,#0D9488); transition: width 0.4s ease; }
+
+.hoy-checkin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.hoy-habit-btn {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid #1C1C1F;
+  background: #111113; cursor: pointer; transition: all 0.15s;
+  font-family: inherit; text-align: left; gap: 6px;
+}
+.hoy-habit-btn:hover { border-color: #27272A; }
+.hoy-habit-btn.done { border-width: 1.5px; }
+.hoy-habit-icon { font-size: 18px; line-height: 1; }
+.hoy-habit-name { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.hoy-habit-status { font-size: 10px; color: #52525B; font-weight: 500; }
+.hoy-habit-btn.done .hoy-habit-status { font-weight: 600; }
+
+.hoy-block-card {
+  background: #111113; border: 1px solid #1C1C1F; border-radius: 12px;
+  padding: 14px; margin-bottom: 10px;
+}
+.hoy-block-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3F3F46; margin-bottom: 8px; }
+.hoy-block-time { font-size: 11px; font-weight: 600; color: #52525B; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+.hoy-block-title { font-size: 15px; font-weight: 600; color: #E4E4E7; }
+.hoy-block-desc { font-size: 12px; color: #52525B; margin-top: 4px; line-height: 1.5; }
+
+.hoy-frase {
+  background: #111113; border: 1px solid #1C1C1F; border-radius: 12px;
+  padding: 14px; margin-bottom: 10px;
+}
+.hoy-frase-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3F3F46; margin-bottom: 8px; }
+.hoy-frase-text { font-size: 13px; color: #A1A1AA; line-height: 1.6; font-style: italic; }
+.hoy-frase-autor { font-size: 11px; color: #3F3F46; margin-top: 6px; font-weight: 600; }
+
+/* ── Notas ── */
+.notas-today { background: #111113; border: 1px solid #1C1C1F; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.notas-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3F3F46; margin-bottom: 10px; }
+.notas-textarea {
+  width: 100%; background: #18181B; border: 1px solid #1C1C1F; border-radius: 8px;
+  color: #E4E4E7; font-family: inherit; font-size: 13px; line-height: 1.6;
+  padding: 10px 12px; resize: none; outline: none; transition: border-color 0.15s;
+  min-height: 80px;
+}
+.notas-textarea::placeholder { color: #3F3F46; }
+.notas-textarea:focus { border-color: #3F3F46; }
+.notas-save-btn {
+  margin-top: 8px; padding: 7px 14px; border-radius: 8px;
+  border: 1px solid #27272A; background: #18181B; color: #A1A1AA;
+  font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.notas-save-btn:hover { background: #27272A; color: #FAFAFA; }
+.notas-saved-msg { font-size: 11px; color: #4ADE80; margin-top: 6px; display: none; }
+
+.notas-history { margin-top: 6px; }
+.nota-item { background: #111113; border: 1px solid #1C1C1F; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+.nota-item-day { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #3F3F46; margin-bottom: 4px; }
+.nota-item-text { font-size: 13px; color: #71717A; line-height: 1.55; }
+.notas-empty { font-size: 13px; color: #3F3F46; text-align: center; padding: 2rem 0; }
+</style>
+
+<div class="container">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Plan de transformación personal de 90 días</h2>
+
+  <div class="header">
+    <h1>Plan de transformación — 90 días</h1>
+    <p>Mayo 15 → Agosto 10 &nbsp;·&nbsp; Vázquez</p>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="tab active" onclick="setPhase('hoy')">Hoy</button>
+    <button class="tab" onclick="setPhase('f1')">Fase 1</button>
+    <button class="tab" onclick="setPhase('f2')">Fase 2</button>
+    <button class="tab" onclick="setPhase('f3')">Fase 3</button>
+    <button class="tab" onclick="setPhase('rutina')">Rutina</button>
+    <button class="tab" onclick="setPhase('tracker')">Tracker</button>
+    <button class="tab" onclick="setPhase('notas')">Notas</button>
+  </div>
+
+  <!-- HOY -->
+  <div id="hoy">
+    <div class="hoy-day" id="hoy-day-label">Día 1 de 90</div>
+    <div id="hoy-phase-pill" class="hoy-phase-pill"></div>
+    <div class="hoy-progress-bar"><div class="hoy-progress-fill" id="hoy-progress" style="width:0%"></div></div>
+
+    <div class="hoy-checkin-grid">
+      <button class="hoy-habit-btn" id="hb-porno" onclick="toggleHoy('porno')">
+        <div class="hoy-habit-name" style="color:#A78BFA;">Sin pornografía</div>
+        <div class="hoy-habit-status" id="hbs-porno">Sin marcar</div>
+      </button>
+      <button class="hoy-habit-btn" id="hb-tabaco" onclick="toggleHoy('tabaco')">
+        <div class="hoy-habit-name" style="color:#F87171;">Sin tabaco</div>
+        <div class="hoy-habit-status" id="hbs-tabaco">Sin marcar</div>
+      </button>
+      <button class="hoy-habit-btn" id="hb-ejercicio" onclick="toggleHoy('ejercicio')">
+        <div class="hoy-habit-name" style="color:#4ADE80;">Ejercicio</div>
+        <div class="hoy-habit-status" id="hbs-ejercicio">Sin marcar</div>
+      </button>
+      <button class="hoy-habit-btn" id="hb-comida" onclick="toggleHoy('comida')">
+        <div class="hoy-habit-name" style="color:#2DD4BF;">Alimentación</div>
+        <div class="hoy-habit-status" id="hbs-comida">Sin marcar</div>
+      </button>
+    </div>
+
+    <div class="hoy-block-card">
+      <div class="hoy-block-label">Ahora mismo</div>
+      <div class="hoy-block-time" id="hoy-block-time"></div>
+      <div class="hoy-block-title" id="hoy-block-title"></div>
+      <div class="hoy-block-desc" id="hoy-block-desc"></div>
+    </div>
+
+    <div class="hoy-frase">
+      <div class="hoy-frase-label">Frase del día</div>
+      <div class="hoy-frase-text" id="hoy-frase-text"></div>
+      <div class="hoy-frase-autor" id="hoy-frase-autor"></div>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <!-- placeholder, se inserta después del tracker -->
+
+  <!-- FASE 1 -->
+  <div id="f1">
+    <div class="phase-badge">Fase 1 — Desintoxicación y fundamentos</div>
+    <div class="area-tabs">
+      <button class="area-tab active" data-area="porno" onclick="setArea('f1','porno')">Sin pornografía</button>
+      <button class="area-tab" data-area="tabaco" onclick="setArea('f1','tabaco')">Sin tabaco</button>
+      <button class="area-tab" data-area="ejercicio" onclick="setArea('f1','ejercicio')">Ejercicio</button>
+      <button class="area-tab" data-area="comida" onclick="setArea('f1','comida')">Alimentación</button>
+    </div>
+
+    <div id="f1-porno">
+      <div class="content-card">
+        <div class="badge badge-purple">Objetivo SMART</div>
+        <div class="card-title">Cero consumo de pornografía los 30 días completos</div>
+        <div class="card-body">Medible: rastreado en el tracker diario. Específico: ningún video, imagen o contenido sexual online. Tiempo: 30 días consecutivos.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-purple">Bloqueo técnico — día 1</div>
+        <ul class="items-list">
+          <li>Instala Cold Turkey Blocker en PC (gratis) — bloquea sitios por horario</li>
+          <li>En celular: DNS familiar de Google (208.67.222.123) en configuración WiFi</li>
+          <li>Elimina historial del navegador completamente hoy mismo</li>
+          <li>Activa modo blanco y negro en el celular de 10 PM a 8 AM (reduce estimulación)</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-purple">Triggers y contingencia</div>
+        <ul class="items-list">
+          <li><strong>Aburrimiento nocturno:</strong> Noche estructurada desde las 8 PM — libro, serie, música</li>
+          <li><strong>Celular en cama:</strong> El celular duerme fuera del cuarto. Sin excepciones</li>
+          <li><strong>Estrés:</strong> 10 respiraciones 4-7-8 antes de cualquier otra acción</li>
+          <li><strong>Craving fuerte:</strong> Sal a caminar 10 minutos mínimo, aunque sea dentro de la casa</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-purple">Protocolo de recaída</div>
+        <div class="card-body">Si fallas: escribe en papel "fallé el día X, mañana arranco sin culpa" — no más de 2 minutos de reflexión. El contador reinicia. No es fracaso total, es información. La culpa destructiva es el verdadero enemigo, no la recaída.</div>
+      </div>
+    </div>
+
+    <div id="f1-tabaco" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-coral">Objetivo SMART</div>
+        <div class="card-title">Reducir de 4 cigarros/día a 0 en 2 semanas, abstinencia total semana 3 en adelante</div>
+        <div class="card-body">Con 3–4 cigarros al día tu dependencia física es moderada — tienes ventaja. La mayor batalla es psicológica y de rutina, no química.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-coral">Timeline de síntomas (días 1–21)</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot coral"></div><div class="tl-day">Días 1–3</div><div class="tl-text">Irritabilidad, ansiedad leve, antojo intenso cada 20–30 min. Normal. Pasa.</div></div>
+          <div class="tl-item"><div class="tl-dot coral"></div><div class="tl-day">Días 4–7</div><div class="tl-text">El antojo físico baja. Aparece el antojo de hábito: café, estrés, comida. Identifícalos.</div></div>
+          <div class="tl-item"><div class="tl-dot coral"></div><div class="tl-day">Días 8–14</div><div class="tl-text">Semana más difícil psicológicamente. "Un cigarro no es nada." Sí es todo.</div></div>
+          <div class="tl-item"><div class="tl-dot coral"></div><div class="tl-day">Días 15–21</div><div class="tl-text">El cuerpo empieza a agradecértelo. Mejor olfato, más energía al ejercitarte.</div></div>
+          <div class="tl-item"><div class="tl-dot coral"></div><div class="tl-day">Días 22–30</div><div class="tl-text">El antojo se vuelve esporádico y manejable. Ya no controla, tú controlas.</div></div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-coral">Sustitutos y triggers</div>
+        <ul class="items-list">
+          <li><strong>Manos ocupadas:</strong> Liga de hule, bolígrafo, botella de agua</li>
+          <li><strong>Antojo inmediato:</strong> Chicle sin azúcar + 5 respiraciones profundas</li>
+          <li><strong>Estrés social:</strong> Sal del espacio, no del grupo. Aléjate 2 minutos</li>
+          <li><strong>Alcohol:</strong> Evita reuniones con alcohol las primeras 3 semanas</li>
+          <li><strong>Café:</strong> Cambia el café solo por café con leche — rompe el ritual</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f1-ejercicio" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-green">Objetivo SMART</div>
+        <div class="card-title">4 sesiones por semana, mínimo 20 minutos, sin fallar más de 1 día seguido</div>
+        <div class="card-body">Las primeras 4 semanas el objetivo no es rendimiento, es el hábito. Que el cuerpo aprenda que esto pasa todos los días.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-green">Semanas 1–4 — Activación desde cero</div>
+        <ul class="items-list">
+          <li><strong>Lun/Mié/Vie:</strong> Fuerza en casa — 3 rondas de: 10 sentadillas, 8 lagartijas, 20 abdominales, 15 glúteos. Descanso 60s entre rondas</li>
+          <li><strong>Mar o Jue:</strong> Correr 20 min a ritmo conversacional (puedes hablar mientras corres). 6:00–7:30 PM</li>
+          <li><strong>Movilidad:</strong> 10 min de estiramientos al despertar, todos los días</li>
+          <li><strong>Regla del zapato:</strong> Si no tienes ganas, solo ponte los tenis. El 90% de las veces el cuerpo arranca solo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f1-comida" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-teal">Objetivo SMART</div>
+        <div class="card-title">Eliminar ultraprocesados 5 de 7 días por semana. Hidratación: 2L de agua diarios</div>
+        <div class="card-body">No se trata de dieta perfecta, se trata de no sabotear los otros 3 cambios. Come para tener energía, no para llenarte.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-teal">Principios base</div>
+        <ul class="items-list">
+          <li>Proteína en cada comida: huevo, pollo, frijoles, atún, queso cottage</li>
+          <li>Verdura en comida y cena aunque sea poca — zanahoria, pepino, chayote, espinaca</li>
+          <li>Elimina refrescos. Si quieres gas: agua mineral con limón</li>
+          <li>Desayuna dentro de la primera hora de haberte levantado</li>
+          <li>No comas de pie ni con el celular — el cerebro no registra lo que come distraído</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-teal">Ejemplo de menú semanal</div>
+        <ul class="items-list">
+          <li><strong>Desayuno:</strong> 3 huevos revueltos + fruta + café o agua</li>
+          <li><strong>Comida:</strong> Arroz, frijoles, pollo o carne + verdura cocida</li>
+          <li><strong>Cena ligera:</strong> Yogur natural + fruta, o 2 huevos + tostadas integrales</li>
+          <li><strong>Antojos:</strong> Nueces, fruta, palomitas sin mantequilla, pepino con limón</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div id="f2" class="hidden">
+    <div class="phase-badge">Fase 2 — Construcción de hábitos sólidos</div>
+    <div class="area-tabs">
+      <button class="area-tab active" data-area="porno" onclick="setArea('f2','porno')">Sin pornografía</button>
+      <button class="area-tab" data-area="tabaco" onclick="setArea('f2','tabaco')">Sin tabaco</button>
+      <button class="area-tab" data-area="ejercicio" onclick="setArea('f2','ejercicio')">Ejercicio</button>
+      <button class="area-tab" data-area="comida" onclick="setArea('f2','comida')">Alimentación</button>
+    </div>
+
+    <div id="f2-porno">
+      <div class="content-card">
+        <div class="badge badge-purple">Objetivo días 31–60</div>
+        <div class="card-title">Reemplazar el hábito con actividad creativa o productiva en los mismos horarios de riesgo</div>
+        <div class="card-body">Ya pasaste el pico de abstinencia. Ahora el cerebro busca llenar el vacío. Aquí es donde instalas el hábito de leer, crear, o entrenar en esos momentos.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-purple">Sistema de dopamina saludable</div>
+        <ul class="items-list">
+          <li>Lectura antes de dormir — mínimo 15 páginas. El libro físico es el sustituto directo del celular en cama</li>
+          <li>Cada semana sin recaída = recompensa planeada: salida con amigos, comida favorita, compra pequeña</li>
+          <li>Trackea racha visible en el tracker — el número creciendo es motivación real</li>
+          <li>Interacción social real: di sí a más planes. Sustituye estimulación artificial con conexión genuina</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f2-tabaco" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-coral">Objetivo días 31–60</div>
+        <div class="card-title">Abstinencia total consolidada. El cigarro ya no es una opción, es el pasado</div>
+        <div class="card-body">Si llegaste aquí sin fumar, lo más difícil ya pasó. La trampa más peligrosa de esta fase: "ya puedo fumar uno porque ya demostré que puedo dejarlo."</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-coral">Métricas de progreso</div>
+        <div class="two-col">
+          <div class="metric-card"><div class="metric-label">Pulmones recuperándose</div><div class="metric-val">Día 30+</div></div>
+          <div class="metric-card"><div class="metric-label">Resistencia al correr</div><div class="metric-val">+30%</div></div>
+        </div>
+        <div style="margin-top: 10px;">
+          <ul class="items-list">
+            <li>¿Corres más sin ahogarte? → prueba de progreso real</li>
+            <li>¿Duermes mejor? → síntoma de recuperación pulmonar</li>
+            <li>Anota en el tracker si tuviste antojo y lo superaste</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="f2-ejercicio" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-green">Objetivo días 31–60</div>
+        <div class="card-title">Subir intensidad, agregar peso corporal progresivo y aumentar distancia al correr</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-green">Semanas 5–8 — Progresión</div>
+        <ul class="items-list">
+          <li><strong>Fuerza:</strong> 4 rondas en lugar de 3. Añade: fondos de tríceps, planchas 30s, zancadas</li>
+          <li><strong>Cardio:</strong> Correr 30–35 min. Intervalos: 1 min rápido, 2 min suave × 6 repeticiones</li>
+          <li><strong>Progresión lagartijas:</strong> Si ya haces 10 sin problema, pasa a 15 o agrega pausa de 1s abajo</li>
+          <li><strong>Movilidad:</strong> Agrega 5 min de movilidad de cadera y hombros</li>
+          <li>Si conseguiste gym: incorpora sentadilla con barra y press de pecho guiado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f2-comida" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-teal">Objetivo días 31–60</div>
+        <div class="card-title">Alimentación como herramienta de rendimiento, no solo de salud</div>
+        <div class="card-body">Con ejercicio regular ya tu cuerpo pide más proteína. Súbela conscientemente.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-teal">Ajustes de fase 2</div>
+        <ul class="items-list">
+          <li>Agrega una fuente de proteína extra: atún en la tarde, huevo extra, pechuga adicional</li>
+          <li>Prepara tus snacks con un día de anticipación — cuando tienes hambre y no hay nada sano, pierdes</li>
+          <li>Comidas sociales: come antes de salir. Pide agua y lo más parecido a comida real del menú</li>
+          <li>Hidratación: 500ml de agua al levantarte antes de cualquier otra cosa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div id="f3" class="hidden">
+    <div class="phase-badge">Fase 3 — Optimización y autonomía permanente</div>
+    <div class="area-tabs">
+      <button class="area-tab active" data-area="porno" onclick="setArea('f3','porno')">Sin pornografía</button>
+      <button class="area-tab" data-area="tabaco" onclick="setArea('f3','tabaco')">Sin tabaco</button>
+      <button class="area-tab" data-area="ejercicio" onclick="setArea('f3','ejercicio')">Ejercicio</button>
+      <button class="area-tab" data-area="comida" onclick="setArea('f3','comida')">Alimentación</button>
+    </div>
+
+    <div id="f3-porno">
+      <div class="content-card">
+        <div class="badge badge-purple">Objetivo días 61–90</div>
+        <div class="card-title">El hábito ya no requiere esfuerzo activo. Es tu identidad nueva, no una restricción</div>
+        <div class="card-body">James Clear lo llama el punto de inflexión: ya no eres alguien que "intenta dejar el porno", eres alguien que no consume eso. Ese cambio de identidad es lo que lo hace permanente.</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-purple">Métricas de éxito a día 90</div>
+        <ul class="items-list">
+          <li>Racha de 60+ días en el tracker</li>
+          <li>Energía y motivación notablemente más altas que en mayo</li>
+          <li>Capacidad de concentración mejorada (notas que lees más tiempo sin distracción)</li>
+          <li>Interacciones sociales reales más satisfactorias</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f3-tabaco" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-coral">Objetivo días 61–90</div>
+        <div class="card-title">No fumador definitivo. Los pulmones están al 70–80% de recuperación</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-coral">Lo que ya tienes a día 90</div>
+        <ul class="items-list">
+          <li>Riesgo cardiovascular ya en proceso de normalización</li>
+          <li>Resistencia al correr significativamente mayor que día 1</li>
+          <li>Ahorras aproximadamente $600–900 MXN al mes vs antes</li>
+          <li>El olor al cigarro ya te molesta — señal de que el cuerpo lo rechaza</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f3-ejercicio" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-green">Objetivo días 61–90</div>
+        <div class="card-title">5 sesiones por semana, rutina personalizada, métricas de fuerza visibles</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-green">Semanas 9–12 — Optimización</div>
+        <ul class="items-list">
+          <li><strong>Fuerza:</strong> 5 rondas. Añade: dominadas asistidas si tienes barra, burpees, sentadilla búlgara</li>
+          <li><strong>Cardio:</strong> Correr 40–45 min o 5K continuo sin parar como meta de los 90 días</li>
+          <li><strong>Fuerza + cardio mismo día:</strong> Fuerza primero, correr después — máximo beneficio hormonal</li>
+          <li><strong>Métricas concretas:</strong> ¿Cuántas lagartijas haces sin parar? ¿Tiempo de 3K? Compara con semana 1</li>
+          <li><strong>Flag football:</strong> Con esta base ya entras a la cancha en otro nivel</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="f3-comida" class="hidden">
+      <div class="content-card">
+        <div class="badge badge-teal">Objetivo días 61–90</div>
+        <div class="card-title">Comer bien es automático. No requiere fuerza de voluntad, requiere sistemas</div>
+      </div>
+      <div class="content-card">
+        <div class="badge badge-teal">Sistema permanente</div>
+        <ul class="items-list">
+          <li>Prep dominical: cocina proteína y verdura para 3 días — te protege cuando no hay tiempo o ganas</li>
+          <li>La regla 80/20: 80% comida real, 20% lo que quieras — sin culpa, sin compensación</li>
+          <li>Aprende 3–5 recetas que domines y repítelas — la consistencia gana a la variedad perfecta</li>
+          <li>Continúa con tu abue pero sé el que propone: "¿podemos hacer esto hoy?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUTINA DIARIA -->
+  <div id="rutina" class="hidden">
+    <div class="rd-header">
+      <div class="rd-title">Rutina diaria</div>
+      <div class="rd-subtitle">7:00 AM – 11:00 PM · todos los días</div>
+    </div>
+
+    <!-- MAÑANA -->
+    <div class="rd-block">
+      <div class="rd-block-header">
+        <div class="rd-accent" style="background:linear-gradient(180deg,#4ADE80,#16A34A);"></div>
+        <div>
+          <div class="rd-block-title" style="color:#4ADE80;">Mañana</div>
+          <div class="rd-block-desc">Fundación del día</div>
+        </div>
+      </div>
+      <div class="rd-items">
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#4ADE80;box-shadow:0 0 6px #4ADE8066;"></div><div class="rd-dot-line" style="background:#4ADE80;"></div></div>
+          <div class="rd-time">7:00 AM</div>
+          <div class="rd-content"><div class="rd-label">Levantarte + sacar al perro</div><div class="rd-desc">Lo primero. Sin celular hasta volver. Agua (500ml) antes de salir.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#4ADE80;box-shadow:0 0 6px #4ADE8066;"></div><div class="rd-dot-line" style="background:#4ADE80;"></div></div>
+          <div class="rd-time">7:20 AM</div>
+          <div class="rd-content"><div class="rd-label">Movilidad y estiramientos — 10 min</div><div class="rd-desc">Apenas regreses. Cadera, hombros, espalda. Todos los días sin excepción.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#4ADE80;box-shadow:0 0 6px #4ADE8066;"></div><div class="rd-dot-line" style="background:#4ADE80;"></div></div>
+          <div class="rd-time">7:30 – 8:30</div>
+          <div class="rd-content"><div class="rd-label">Ejercicio principal</div><div class="rd-desc">Fuerza en casa (Lun/Mié/Vie) o correr 20–35 min (Mar/Jue).</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#4ADE80;box-shadow:0 0 6px #4ADE8066;"></div><div class="rd-dot-line" style="background:#4ADE80;"></div></div>
+          <div class="rd-time">8:30 – 9:00</div>
+          <div class="rd-content"><div class="rd-label">Ducha + prepararte</div><div class="rd-desc">Momento de transición — el día productivo empieza aquí.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#4ADE80;box-shadow:0 0 6px #4ADE8066;"></div></div>
+          <div class="rd-time">9:00 – 10:00</div>
+          <div class="rd-content"><div class="rd-label">Desayuno real</div><div class="rd-desc">Sin celular mientras comes. Proteína + carbohidrato + fruta.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARDE -->
+    <div class="rd-block">
+      <div class="rd-block-header">
+        <div class="rd-accent" style="background:linear-gradient(180deg,#2DD4BF,#0D9488);"></div>
+        <div>
+          <div class="rd-block-title" style="color:#2DD4BF;">Tarde</div>
+          <div class="rd-block-desc">Bloque productivo principal</div>
+        </div>
+      </div>
+      <div class="rd-items">
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#2DD4BF;box-shadow:0 0 6px #2DD4BF66;"></div><div class="rd-dot-line" style="background:#2DD4BF;"></div></div>
+          <div class="rd-time">10:00 – 1:00</div>
+          <div class="rd-content"><div class="rd-label">Bloque productivo A</div><div class="rd-desc">CVSmart, habilidades técnicas, estudio. Celular en no-molestar.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#2DD4BF;box-shadow:0 0 6px #2DD4BF66;"></div><div class="rd-dot-line" style="background:#2DD4BF;"></div></div>
+          <div class="rd-time">1:00 – 3:00</div>
+          <div class="rd-content"><div class="rd-label">Comida + descanso real</div><div class="rd-desc">Sin culpa. El descanso es parte del sistema, no el enemigo.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#2DD4BF;box-shadow:0 0 6px #2DD4BF66;"></div><div class="rd-dot-line" style="background:#2DD4BF;"></div></div>
+          <div class="rd-time">3:00 – 5:30</div>
+          <div class="rd-content"><div class="rd-label">Bloque productivo B</div><div class="rd-desc">Proyectos secundarios, lectura técnica, tareas. Pereza: Pomodoro 25/5.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#2DD4BF;box-shadow:0 0 6px #2DD4BF66;"></div><div class="rd-dot-line" style="background:#2DD4BF;"></div></div>
+          <div class="rd-time">5:30 – 6:00</div>
+          <div class="rd-content"><div class="rd-label">Cierre del bloque</div><div class="rd-desc">Anota 1–3 cosas que lograste hoy. Prepárate para salir.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#2DD4BF;box-shadow:0 0 6px #2DD4BF66;"></div></div>
+          <div class="rd-time">6:00 PM · FIJO</div>
+          <div class="rd-content"><div class="rd-label">Sacar al perro (tarde)</div><div class="rd-desc">Hora inamovible. Desconexión mental del trabajo. Deja el celular en casa.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOCHE -->
+    <div class="rd-block" style="border-color:#2A1515;">
+      <div class="rd-block-header">
+        <div class="rd-accent" style="background:linear-gradient(180deg,#C084FC,#7C3AED);"></div>
+        <div>
+          <div class="rd-block-title" style="color:#C084FC;">Noche</div>
+          <div class="rd-block-desc">Tu mayor desafío</div>
+        </div>
+        <div class="rd-danger-pill">Zona de riesgo</div>
+      </div>
+      <div class="rd-items">
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div><div class="rd-dot-line" style="background:#C084FC;"></div></div>
+          <div class="rd-time">6:30 – 8:30</div>
+          <div class="rd-content"><div class="rd-label">Tiempo libre estructurado</div><div class="rd-desc">Serie, música, salir, cocinar. Plan concreto antes de llegar a este bloque.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div><div class="rd-dot-line" style="background:#C084FC;"></div></div>
+          <div class="rd-time">8:30 – 9:00</div>
+          <div class="rd-content"><div class="rd-label">Cena ligera</div><div class="rd-desc">Si no cenaste antes. Nada pesado — el cuerpo necesita estar tranquilo para dormir.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div><div class="rd-dot-line" style="background:#C084FC;"></div></div>
+          <div class="rd-time">9:00 PM</div>
+          <div class="rd-content"><div class="rd-label">Tracker diario</div><div class="rd-desc">3 minutos: ¿cumpliste las 4 áreas hoy? Honestidad total, sin drama.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div><div class="rd-dot-line" style="background:#C084FC;"></div></div>
+          <div class="rd-time">9:15 – 10:00</div>
+          <div class="rd-content"><div class="rd-label">Lectura</div><div class="rd-desc">Libro físico o app sin redes. Mínimo 15 páginas. Reemplaza el celular en cama.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div><div class="rd-dot-line" style="background:#C084FC;"></div></div>
+          <div class="rd-time">10:00 PM</div>
+          <div class="rd-content"><div class="rd-label">Celular en modo avión o fuera del cuarto</div><div class="rd-desc">Sin negociación. El cuarto es para dormir, no para scroll.</div></div>
+        </div>
+        <div class="rd-item">
+          <div class="rd-dot-col"><div class="rd-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC66;"></div></div>
+          <div class="rd-time">11:00 PM</div>
+          <div class="rd-content"><div class="rd-label">Dormido</div><div class="rd-desc">8 horas de recuperación muscular, hormonal y mental.</div></div>
+        </div>
+      </div>
+      <div class="rd-warning">
+        <strong>El bloque 6:30–10 PM es donde se ganan o se pierden los 90 días.</strong> Planea qué vas a hacer en ese tiempo la noche anterior — si llegas sin plan, el celular y los hábitos viejos llenan el espacio.
+      </div>
+    </div>
+
+    <!-- HIGIENE DEL SUEÑO -->
+    <div class="rd-block">
+      <div class="rd-block-header">
+        <div class="rd-accent" style="background:linear-gradient(180deg,#94A3B8,#475569);"></div>
+        <div>
+          <div class="rd-block-title" style="color:#94A3B8;">Higiene del sueño</div>
+          <div class="rd-block-desc">Reglas no negociables</div>
+        </div>
+      </div>
+      <div class="rd-sleep-grid">
+        <div class="rd-sleep-item">
+          <div class="rd-sleep-label">Cafeína</div>
+          <div class="rd-sleep-text">Último café antes de las 2 PM. Después: agua, mineral, té de manzanilla.</div>
+        </div>
+        <div class="rd-sleep-item">
+          <div class="rd-sleep-label">Luz</div>
+          <div class="rd-sleep-text">Luz tenue después de las 9 PM. Pantallas brillantes = cerebro en mediodía.</div>
+        </div>
+        <div class="rd-sleep-item">
+          <div class="rd-sleep-label">Temperatura</div>
+          <div class="rd-sleep-text">Cuarto fresco si es posible — el cuerpo duerme mejor entre 18–22°C.</div>
+        </div>
+        <div class="rd-sleep-item">
+          <div class="rd-sleep-label">Si no puedes dormir</div>
+          <div class="rd-sleep-text">No veas el techo. Lee 10 páginas y regresa. No abras el celular.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACKER -->
+  <div id="tracker" class="hidden">
+    <div class="tracker-header">
+      <h2>Tracker de 90 días</h2>
+      <p>May 15 → Ago 10 · toca un día para marcarlo</p>
+    </div>
+
+    <!-- Sin pornografía -->
+    <div class="tk-card" id="tk-porno">
+      <div class="tk-card-header">
+        <div class="tk-accent" style="background:linear-gradient(180deg,#A78BFA,#7C3AED);"></div>
+        <div class="tk-name" style="color:#A78BFA;">Sin pornografía</div>
+      </div>
+      <div class="tk-stats">
+        <div class="tk-stat"><div class="tk-stat-val tk-current">0</div><div class="tk-stat-lbl">racha actual</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-best">0</div><div class="tk-stat-lbl">mejor racha</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-total" style="font-size:13px;padding-top:3px;">0/90</div><div class="tk-stat-lbl tk-pct">0% completado</div></div>
+      </div>
+      <div class="tk-bar"><div class="tk-bar-fill" style="background:#7C3AED;width:0%"></div></div>
+      <div class="tk-grid"></div>
+    </div>
+
+    <!-- Sin tabaco -->
+    <div class="tk-card" id="tk-tabaco">
+      <div class="tk-card-header">
+        <div class="tk-accent" style="background:linear-gradient(180deg,#F87171,#DC2626);"></div>
+        <div class="tk-name" style="color:#F87171;">Sin tabaco</div>
+      </div>
+      <div class="tk-stats">
+        <div class="tk-stat"><div class="tk-stat-val tk-current">0</div><div class="tk-stat-lbl">racha actual</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-best">0</div><div class="tk-stat-lbl">mejor racha</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-total" style="font-size:13px;padding-top:3px;">0/90</div><div class="tk-stat-lbl tk-pct">0% completado</div></div>
+      </div>
+      <div class="tk-bar"><div class="tk-bar-fill" style="background:#DC2626;width:0%"></div></div>
+      <div class="tk-grid"></div>
+    </div>
+
+    <!-- Ejercicio -->
+    <div class="tk-card" id="tk-ejercicio">
+      <div class="tk-card-header">
+        <div class="tk-accent" style="background:linear-gradient(180deg,#4ADE80,#16A34A);"></div>
+        <div class="tk-name" style="color:#4ADE80;">Ejercicio</div>
+      </div>
+      <div class="tk-stats">
+        <div class="tk-stat"><div class="tk-stat-val tk-current">0</div><div class="tk-stat-lbl">racha actual</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-best">0</div><div class="tk-stat-lbl">mejor racha</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-total" style="font-size:13px;padding-top:3px;">0/90</div><div class="tk-stat-lbl tk-pct">0% completado</div></div>
+      </div>
+      <div class="tk-bar"><div class="tk-bar-fill" style="background:#16A34A;width:0%"></div></div>
+      <div class="tk-grid"></div>
+    </div>
+
+    <!-- Alimentación -->
+    <div class="tk-card" id="tk-comida">
+      <div class="tk-card-header">
+        <div class="tk-accent" style="background:linear-gradient(180deg,#2DD4BF,#0D9488);"></div>
+        <div class="tk-name" style="color:#2DD4BF;">Alimentación</div>
+      </div>
+      <div class="tk-stats">
+        <div class="tk-stat"><div class="tk-stat-val tk-current">0</div><div class="tk-stat-lbl">racha actual</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-best">0</div><div class="tk-stat-lbl">mejor racha</div></div>
+        <div class="tk-stat-sep"></div>
+        <div class="tk-stat"><div class="tk-stat-val tk-total" style="font-size:13px;padding-top:3px;">0/90</div><div class="tk-stat-lbl tk-pct">0% completado</div></div>
+      </div>
+      <div class="tk-bar"><div class="tk-bar-fill" style="background:#0D9488;width:0%"></div></div>
+      <div class="tk-grid"></div>
+    </div>
+
+    <button class="send-btn" onclick="sendPrompt('¿Cómo voy en mi plan de 90 días? Ayúdame a revisar mi progreso')">Revisar progreso con Claude ↗</button>
+  </div>
+
+  <!-- NOTAS -->
+  <div id="notas" class="hidden">
+    <div class="notas-today">
+      <div class="notas-label" id="notas-day-label">Nota de hoy · Día 1</div>
+      <textarea class="notas-textarea" id="notas-input" placeholder="¿Qué salió bien hoy? ¿Qué falló? ¿Cómo te sentiste..."></textarea>
+      <br>
+      <button class="notas-save-btn" onclick="saveNota()">Guardar nota</button>
+      <div class="notas-saved-msg" id="notas-saved-msg">Guardado</div>
+    </div>
+    <div class="notas-history" id="notas-history"></div>
+  </div>
+
+</div>
+
+<script>
+const START_DATE = new Date('2026-05-19');
+const STORAGE_KEY = 'plan90_tracker_v2';
+const NOTAS_KEY   = 'plan90_notas_v2';
+
+function loadTracker() {
+  try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : { porno:{}, tabaco:{}, ejercicio:{}, comida:{} }; }
+  catch { return { porno:{}, tabaco:{}, ejercicio:{}, comida:{} }; }
+}
+function saveTracker() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tracker)); } catch {}
+}
+function loadNotas() {
+  try { const s = localStorage.getItem(NOTAS_KEY); return s ? JSON.parse(s) : {}; }
+  catch { return {}; }
+}
+function saveNotas() {
+  try { localStorage.setItem(NOTAS_KEY, JSON.stringify(state.notas)); } catch {}
+}
+
+const state = {
+  phase: 'hoy',
+  areas: { f1:'porno', f2:'porno', f3:'porno' },
+  tracker: loadTracker(),
+  notas: loadNotas()
+};
+
+function getTodayDay() {
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const start = new Date(START_DATE);
+  start.setHours(0,0,0,0);
+  const diff = Math.floor((now - start) / 86400000) + 1;
+  return Math.min(90, Math.max(1, diff));
+}
+
+function calcStats(data, todayDay) {
+  let total = 0, bestStreak = 0, temp = 0, currentStreak = 0;
+  for (let i = 1; i <= 90; i++) {
+    if (data[i]) { total++; temp++; if (temp > bestStreak) bestStreak = temp; }
+    else temp = 0;
+  }
+  for (let i = todayDay; i >= 1; i--) {
+    if (data[i]) currentStreak++;
+    else break;
+  }
+  return { total, currentStreak, bestStreak, pct: Math.round((total / 90) * 100) };
+}
+
+function buildTracker(habitKey, cardId, doneClass) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  const todayDay = getTodayDay();
+  const data = state.tracker[habitKey];
+  const s = calcStats(data, todayDay);
+
+  card.querySelector('.tk-current').textContent = s.currentStreak;
+  card.querySelector('.tk-best').textContent = s.bestStreak;
+  card.querySelector('.tk-total').textContent = s.total + '/90';
+  card.querySelector('.tk-pct').textContent = s.pct + '% completado';
+  card.querySelector('.tk-bar-fill').style.width = s.pct + '%';
+
+  const grid = card.querySelector('.tk-grid');
+  grid.innerHTML = '';
+
+  for (let week = 0; week < 13; week++) {
+    const weekStart = week * 7 + 1;
+    if (weekStart > 90) break;
+
+    const lbl = document.createElement('div');
+    lbl.className = 'tk-week-label';
+    lbl.textContent = 'S' + (week + 1);
+    grid.appendChild(lbl);
+
+    for (let d = 0; d < 7; d++) {
+      const day = weekStart + d;
+      const cell = document.createElement('div');
+      if (day > 90) {
+        cell.className = 'tk-cell tk-cell-empty';
+      } else {
+        cell.className = 'tk-cell';
+        cell.textContent = day;
+        if (data[day]) cell.classList.add(doneClass);
+        if (day === todayDay) cell.classList.add('tk-cell-today');
+        if (day > todayDay) cell.classList.add('tk-cell-future');
+        cell.addEventListener('click', () => {
+          state.tracker[habitKey][day] = !state.tracker[habitKey][day];
+          saveTracker();
+          buildTracker(habitKey, cardId, doneClass);
+        });
+      }
+      grid.appendChild(cell);
+    }
+  }
+}
+
+function setTodayBorder() {
+  const configs = [
+    { id: 'tk-porno',    color: '#A78BFA' },
+    { id: 'tk-tabaco',   color: '#F87171' },
+    { id: 'tk-ejercicio',color: '#4ADE80' },
+    { id: 'tk-comida',   color: '#2DD4BF' },
+  ];
+  configs.forEach(({ id, color }) => {
+    const card = document.getElementById(id);
+    if (!card) return;
+    card.querySelectorAll('.tk-cell-today').forEach(el => {
+      el.style.borderColor = color;
+    });
+  });
+}
+
+function initTrackers() {
+  buildTracker('porno',    'tk-porno',    'done-purple');
+  buildTracker('tabaco',   'tk-tabaco',   'done-coral');
+  buildTracker('ejercicio','tk-ejercicio','done-green');
+  buildTracker('comida',   'tk-comida',   'done-teal');
+  setTodayBorder();
+}
+
+// ── Frases ──
+const FRASES = [
+  { texto: "La disciplina es elegir entre lo que quieres ahora y lo que quieres más.", autor: "— Abraham Lincoln" },
+  { texto: "No tienes que ser extremo, solo tienes que ser consistente.", autor: "— Anónimo" },
+  { texto: "Cada día que cumples, el siguiente se vuelve más fácil. Cada día que fallas, el siguiente se vuelve más difícil.", autor: "— James Clear" },
+  { texto: "No busques la motivación. Construye el sistema y la motivación vendrá sola.", autor: "— Anónimo" },
+  { texto: "El éxito no es un evento, es una práctica diaria.", autor: "— Anónimo" },
+  { texto: "Pequeñas acciones repetidas crean resultados extraordinarios.", autor: "— James Clear" },
+  { texto: "El hombre que mueve montañas comienza por mover piedras pequeñas.", autor: "— Confucio" },
+  { texto: "Tu identidad emerge de tus hábitos. Cada acción es un voto por el tipo de persona que quieres ser.", autor: "— James Clear" },
+  { texto: "No te compares con otros. Compárate con quien eras ayer.", autor: "— Jordan Peterson" },
+  { texto: "La mejor inversión que puedes hacer es en ti mismo.", autor: "— Warren Buffett" },
+  { texto: "El dolor de la disciplina es mejor que el dolor del arrepentimiento.", autor: "— Jim Rohn" },
+  { texto: "Haz hoy lo que otros no harán, para tener mañana lo que otros no tendrán.", autor: "— Jerry Rice" },
+  { texto: "El secreto del cambio es enfocarte en construir lo nuevo, no en pelear con lo viejo.", autor: "— Sócrates" },
+  { texto: "No necesitas ser perfecto, necesitas ser consistente.", autor: "— Anónimo" },
+  { texto: "Un hábito no es algo que tienes, es algo que eres.", autor: "— James Clear" },
+];
+
+// ── Bloques de rutina por hora ──
+const BLOQUES = [
+  { inicio: 7,    fin: 7.33,  time: "7:00 AM",        title: "Levantarte + sacar al perro",          desc: "Sin celular hasta volver. Agua (500ml) antes de salir." },
+  { inicio: 7.33, fin: 7.5,   time: "7:20 AM",        title: "Movilidad y estiramientos",            desc: "10 min. Cadera, hombros, espalda." },
+  { inicio: 7.5,  fin: 8.5,   time: "7:30 – 8:30",   title: "Ejercicio principal",                  desc: "Fuerza (Lun/Mié/Vie) o correr 20–35 min (Mar/Jue)." },
+  { inicio: 8.5,  fin: 9,     time: "8:30 – 9:00",   title: "Ducha + prepararte",                   desc: "El día productivo empieza aquí." },
+  { inicio: 9,    fin: 10,    time: "9:00 – 10:00",  title: "Desayuno real",                        desc: "Sin celular mientras comes. Proteína + carb + fruta." },
+  { inicio: 10,   fin: 13,    time: "10:00 – 1:00",  title: "Bloque productivo A",                  desc: "CVSmart, habilidades técnicas, estudio. Celular en no-molestar." },
+  { inicio: 13,   fin: 15,    time: "1:00 – 3:00",   title: "Comida + descanso real",               desc: "Sin culpa. El descanso es parte del sistema." },
+  { inicio: 15,   fin: 17.5,  time: "3:00 – 5:30",   title: "Bloque productivo B",                  desc: "Proyectos, lectura técnica, tareas. Pereza: Pomodoro 25/5." },
+  { inicio: 17.5, fin: 18,    time: "5:30 – 6:00",   title: "Cierre del bloque",                    desc: "Anota 1–3 cosas que lograste hoy." },
+  { inicio: 18,   fin: 18.5,  time: "6:00 PM · FIJO",title: "Sacar al perro (tarde)",               desc: "Hora inamovible. Deja el celular en casa." },
+  { inicio: 18.5, fin: 20.5,  time: "6:30 – 8:30",   title: "Tiempo libre estructurado",            desc: "Serie, música, salir, cocinar. Con plan concreto." },
+  { inicio: 20.5, fin: 21,    time: "8:30 – 9:00",   title: "Cena ligera",                          desc: "Nada pesado — el cuerpo necesita estar tranquilo." },
+  { inicio: 21,   fin: 21.25, time: "9:00 PM",        title: "Tracker diario",                       desc: "3 minutos: ¿cumpliste las 4 áreas hoy?" },
+  { inicio: 21.25,fin: 22,    time: "9:15 – 10:00",  title: "Lectura",                              desc: "Libro físico o app sin redes. Mínimo 15 páginas." },
+  { inicio: 22,   fin: 23,    time: "10:00 PM",        title: "Celular en modo avión",                desc: "Sin negociación. El cuarto es para dormir." },
+  { inicio: 23,   fin: 24,    time: "11:00 PM",        title: "Dormido",                              desc: "8 horas de recuperación muscular, hormonal y mental." },
+];
+
+// ── Helpers ──
+function getTodayDay() {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const start = new Date(START_DATE); start.setHours(0,0,0,0);
+  return Math.min(90, Math.max(1, Math.floor((now - start) / 86400000) + 1));
+}
+
+function getPhaseForDay(day) {
+  if (day <= 30) return { label: 'Fase 1 · Desintoxicación', bg: 'rgba(167,139,250,0.12)', color: '#A78BFA', border: 'rgba(167,139,250,0.3)' };
+  if (day <= 60) return { label: 'Fase 2 · Construcción',    bg: 'rgba(59,130,246,0.12)',  color: '#60A5FA', border: 'rgba(59,130,246,0.3)' };
+  return              { label: 'Fase 3 · Optimización',       bg: 'rgba(45,212,191,0.12)',  color: '#2DD4BF', border: 'rgba(45,212,191,0.3)' };
+}
+
+function getCurrentBloque() {
+  const now = new Date();
+  const h = now.getHours() + now.getMinutes() / 60;
+  return BLOQUES.find(b => h >= b.inicio && h < b.fin) || BLOQUES[BLOQUES.length - 1];
+}
+
+// ── Vista Hoy ──
+const HOY_COLORS = {
+  porno:    { done: 'rgba(167,139,250,0.12)', border: '#A78BFA', text: '#A78BFA' },
+  tabaco:   { done: 'rgba(248,113,113,0.12)', border: '#F87171', text: '#F87171' },
+  ejercicio:{ done: 'rgba(74,222,128,0.12)',  border: '#4ADE80', text: '#4ADE80' },
+  comida:   { done: 'rgba(45,212,191,0.12)',  border: '#2DD4BF', text: '#2DD4BF' },
+};
+
+function renderHoy() {
+  const day = getTodayDay();
+  const phase = getPhaseForDay(day);
+  const bloque = getCurrentBloque();
+  const frase = FRASES[(day - 1) % FRASES.length];
+
+  document.getElementById('hoy-day-label').textContent = `Día ${day} de 90`;
+  document.getElementById('hoy-progress').style.width = Math.round((day / 90) * 100) + '%';
+
+  const pill = document.getElementById('hoy-phase-pill');
+  pill.textContent = phase.label;
+  pill.style.cssText = `background:${phase.bg};color:${phase.color};border:1px solid ${phase.border};`;
+
+  document.getElementById('hoy-block-time').textContent  = bloque.time;
+  document.getElementById('hoy-block-title').textContent = bloque.title;
+  document.getElementById('hoy-block-desc').textContent  = bloque.desc;
+
+  document.getElementById('hoy-frase-text').textContent  = '"' + frase.texto + '"';
+  document.getElementById('hoy-frase-autor').textContent = frase.autor;
+
+  ['porno','tabaco','ejercicio','comida'].forEach(h => {
+    const done = !!state.tracker[h][day];
+    const btn  = document.getElementById('hb-' + h);
+    const stat = document.getElementById('hbs-' + h);
+    const c    = HOY_COLORS[h];
+    btn.style.background   = done ? c.done : '#111113';
+    btn.style.borderColor  = done ? c.border : '#1C1C1F';
+    stat.textContent       = done ? '✓ Cumplido hoy' : 'Sin marcar';
+    stat.style.color       = done ? c.text : '#52525B';
+  });
+}
+
+function toggleHoy(habit) {
+  const day = getTodayDay();
+  state.tracker[habit][day] = !state.tracker[habit][day];
+  saveTracker();
+  renderHoy();
+}
+
+// ── Notas ──
+function renderNotas() {
+  const day = getTodayDay();
+  document.getElementById('notas-day-label').textContent = `Nota de hoy · Día ${day}`;
+  const input = document.getElementById('notas-input');
+  input.value = state.notas[day] || '';
+
+  const hist = document.getElementById('notas-history');
+  const entries = Object.entries(state.notas)
+    .filter(([d]) => Number(d) !== day && state.notas[d])
+    .sort(([a],[b]) => Number(b) - Number(a))
+    .slice(0, 14);
+
+  if (entries.length === 0) {
+    hist.innerHTML = '<div class="notas-empty">Aún no hay notas anteriores</div>';
+    return;
+  }
+  hist.innerHTML = entries.map(([d, txt]) =>
+    `<div class="nota-item">
+      <div class="nota-item-day">Día ${d}</div>
+      <div class="nota-item-text">${txt.replace(/</g,'&lt;')}</div>
+    </div>`
+  ).join('');
+}
+
+function saveNota() {
+  const day = getTodayDay();
+  const val = document.getElementById('notas-input').value.trim();
+  if (val) state.notas[day] = val;
+  else delete state.notas[day];
+  saveNotas();
+  const msg = document.getElementById('notas-saved-msg');
+  msg.style.display = 'inline';
+  setTimeout(() => msg.style.display = 'none', 1800);
+  renderNotas();
+}
+
+// ── Navigation ──
+const ALL_PHASES = ['hoy','f1','f2','f3','rutina','tracker','notas'];
+
+function setPhase(p) {
+  ALL_PHASES.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  const el = document.getElementById(p);
+  if (el) el.classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ALL_PHASES[i] === p);
+  });
+  state.phase = p;
+  if (p === 'tracker') initTrackers();
+  if (p === 'hoy')     renderHoy();
+  if (p === 'notas')   renderNotas();
+}
+
+function setArea(phase, area) {
+  const prev = state.areas[phase];
+  const prevEl = document.getElementById(phase + '-' + prev);
+  if (prevEl) prevEl.classList.add('hidden');
+  const nextEl = document.getElementById(phase + '-' + area);
+  if (nextEl) nextEl.classList.remove('hidden');
+  state.areas[phase] = area;
+  document.querySelectorAll(`#${phase} .area-tab`).forEach(t => {
+    t.classList.toggle('active', t.dataset.area === area);
+  });
+}
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  // Hoy es la pantalla por defecto
+  ALL_PHASES.forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('hidden'); });
+  document.getElementById('hoy').classList.remove('hidden');
+  document.querySelectorAll('.tab')[0].classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i === 0));
+  renderHoy();
+  initTrackers();
+});
+</script>
